@@ -1,11 +1,10 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import SEO from '../components/SEO.astro';
 import '../styles/styles.css';
 import '../styles/components.css';
 import '../styles/animations.css';
 import '../styles/dark-mode.css';
-import '../styles/bio-animations.css';
 
 interface Props {
 	title: string;
@@ -15,11 +14,24 @@ interface Props {
 }
 
 const { title, description, image, type } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cspPolicy = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' https://lh3.googleusercontent.com data:",
+    "connect-src 'self' https:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' mailto: https:",
+].join('; ');
 ---
 
 <!doctype html>
 <html lang="en" class="no-transitions">
 	<head>
+		<meta http-equiv="Content-Security-Policy" content={cspPolicy} />
 		<SEO title={title} description={description} image={image} type={type} />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,44 +39,52 @@ const { title, description, image, type } = Astro.props;
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
         <!-- Pagefind search -->
-        <link href={`${import.meta.env.BASE_URL}/pagefind/pagefind-ui.css`} rel="stylesheet">
-        <script is:inline src={`${import.meta.env.BASE_URL}/pagefind/pagefind-ui.js`}></script>
+        <link href={`${baseUrl}/pagefind/pagefind-ui.css`} rel="stylesheet" />
+        <script is:inline src={`${baseUrl}/pagefind/pagefind-ui.js`}></script>
 
         <!-- Dark mode initialization (must be inline & in head to prevent flash) -->
         <script is:inline>
             (function() {
-                const theme = (() => {
-                    if (typeof localStorage !== 'undefined' && localStorage.getItem('bioai-theme')) {
-                        return localStorage.getItem('bioai-theme');
+                const apply = (mode) => {
+                    if (mode === 'dark') {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                    } else {
+                        document.documentElement.removeAttribute('data-theme');
                     }
-                    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                        return 'dark';
-                    }
-                    return 'light';
-                })();
+                };
 
-                if (theme === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                }
+                const getTheme = () => {
+                    try {
+                        const stored = localStorage.getItem('bioai-theme');
+                        if (stored === 'dark' || stored === 'light') return stored;
+                    } catch {}
+                    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                };
 
-                // Listen for system theme changes
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-                    if (!localStorage.getItem('bioai-theme')) {
-                        if (e.matches) {
-                            document.documentElement.setAttribute('data-theme', 'dark');
-                        } else {
-                            document.documentElement.removeAttribute('data-theme');
+                apply(getTheme());
+
+                if (!window.__bioaiThemeListener) {
+                    window.__bioaiThemeListener = true;
+                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                        try {
+                            if (!localStorage.getItem('bioai-theme')) {
+                                apply(e.matches ? 'dark' : 'light');
+                            }
+                        } catch {
+                            apply(e.matches ? 'dark' : 'light');
                         }
-                    }
-                });
+                    });
+                    document.addEventListener('astro:after-swap', () => {
+                        apply(getTheme());
+                    });
+                }
             })();
         </script>
 
-        <ViewTransitions />
+        <ClientRouter />
         <slot name="head" />
 
         <style is:global>
-            /* Pagefind UI overrides */
             :root {
                 --pagefind-ui-primary: var(--color-primary);
                 --pagefind-ui-text: var(--color-text);
@@ -73,126 +93,136 @@ const { title, description, image, type } = Astro.props;
                 --pagefind-ui-tag: var(--color-accent);
                 --pagefind-ui-scale: 0.9;
             }
-
-            /* Custom scrollbar */
-            ::-webkit-scrollbar { width: 10px; }
-            ::-webkit-scrollbar-track { background: var(--color-background); }
-            ::-webkit-scrollbar-thumb { background: var(--color-primary); border-radius: 5px; }
-            ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-dark); }
-
-            /* Selection */
-            ::selection {
-                background: var(--color-accent-soft);
-                color: var(--color-text);
-            }
-
-            /* Focus visible */
-            :focus-visible {
-                outline: 2px solid var(--color-accent);
-                outline-offset: 2px;
-            }
         </style>
 	</head>
 	<body class="bg-background text-text">
+        <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[4000] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold focus:shadow-lg"
+        >
+            Skip to main content
+        </a>
+
 		<slot />
 
         <!-- Global Search Modal -->
-        <div id="search-modal" class="hidden fixed inset-0 z-[3000] flex items-start justify-center pt-24 px-4 bg-black/60 backdrop-blur-sm">
-            <div class="card-surface max-w-2xl w-full p-6 shadow-2xl animate-fade-in relative">
-                <button id="close-search" class="absolute top-4 right-4 text-gray-400 hover:text-primary transition-colors text-2xl" aria-label="Close search">&times;</button>
-                <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    Search Lab Data
+        <div
+            id="search-modal"
+            class="hidden fixed inset-0 z-[3000] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="search-modal-title"
+            data-pagefind-ignore
+            data-base-url={baseUrl}
+        >
+            <div class="card-surface max-w-2xl w-full p-6 shadow-2xl animate-fade-in relative max-h-[80vh] overflow-y-auto">
+                <button
+                    id="close-search"
+                    type="button"
+                    class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg text-text-secondary hover:text-primary hover:bg-surface-alt transition-colors text-2xl leading-none cursor-pointer"
+                    aria-label="Close search"
+                >
+                    &times;
+                </button>
+                <h2 id="search-modal-title" class="text-xl font-bold font-display mb-5 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Search Lab Content
                 </h2>
                 <div id="search-modal-content"></div>
+                <p class="mt-4 text-xs text-text-tertiary">Press <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Esc</kbd> to close &middot; <kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-surface-alt border border-border font-sans">K</kbd> anytime</p>
             </div>
         </div>
 
-        <style is:global>
-            .animate-fade-in {
-                animation: fadeIn 0.3s ease-out;
-            }
-
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(-10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        </style>
-
         <script>
+            declare const PagefindUI: any;
+            declare global {
+                interface Window {
+                    __bioaiSearchKeydown?: boolean;
+                }
+            }
+
+            const openSearchModal = () => {
+                const modal = document.getElementById('search-modal');
+                modal?.classList.remove('hidden');
+                setTimeout(() => {
+                    modal?.querySelector('input')?.focus();
+                }, 50);
+            };
+
+            const closeSearchModal = () => {
+                const modal = document.getElementById('search-modal');
+                modal?.classList.add('hidden');
+            };
+
+            // Bind document-level keyboard shortcuts once to prevent listener leaks across view transitions
+            if (!window.__bioaiSearchKeydown) {
+                window.__bioaiSearchKeydown = true;
+                document.addEventListener('keydown', (e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                        e.preventDefault();
+                        openSearchModal();
+                    }
+                    if (e.key === 'Escape') {
+                        const modal = document.getElementById('search-modal');
+                        if (modal && !modal.classList.contains('hidden')) {
+                            closeSearchModal();
+                        }
+                    }
+                });
+            }
+
             document.addEventListener('astro:page-load', () => {
-                // Initialize Pagefind UI
-                if (typeof PagefindUI !== 'undefined') {
+                const modal = document.getElementById('search-modal');
+                const content = document.getElementById('search-modal-content');
+                const closeBtn = document.getElementById('close-search');
+                const searchTrigger = document.getElementById('search-trigger');
+                const baseUrl = modal?.dataset.baseUrl || '';
+
+                // Reset and initialize Pagefind UI cleanly
+                if (content && typeof PagefindUI !== 'undefined') {
+                    content.innerHTML = '';
                     new PagefindUI({
-                        element: "#search-modal-content",
+                        element: '#search-modal-content',
                         showSubResults: true,
                         pageSize: 5,
                         resetStyles: false,
-                        baseUrl: import.meta.env.BASE_URL
+                        baseUrl: `${baseUrl}/`,
                     });
                 }
 
-                const modal = document.getElementById('search-modal');
-                const closeBtn = document.getElementById('close-search');
-                const searchTrigger = document.getElementById('search-trigger');
-
-                searchTrigger?.addEventListener('click', () => {
-                    modal?.classList.remove('hidden');
-                    // Focus the search input if Pagefind initialized it
-                    setTimeout(() => {
-                        const searchInput = modal?.querySelector('input');
-                        searchInput?.focus();
-                    }, 100);
-                });
-
-                closeBtn?.addEventListener('click', () => {
-                    modal?.classList.add('hidden');
-                });
-
+                searchTrigger?.addEventListener('click', openSearchModal);
+                closeBtn?.addEventListener('click', closeSearchModal);
                 modal?.addEventListener('click', (e) => {
                     if (e.target === modal) {
-                        modal.classList.add('hidden');
+                        closeSearchModal();
                     }
                 });
 
-                // Global shortcut (Ctrl+K / Cmd+K)
-                document.addEventListener('keydown', (e) => {
-                    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                        e.preventDefault();
-                        searchTrigger?.click();
-                    }
-                    if (e.key === 'Escape') {
-                        modal?.classList.add('hidden');
-                    }
-                });
-
-                // Remove no-transitions class after first render to enable transitions
                 document.documentElement.classList.remove('no-transitions');
+
+                // Scroll reveal observer
+                const revealElements = document.querySelectorAll('.reveal:not(.is-visible)');
+                if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.08,
+                        rootMargin: '0px 0px -30px 0px'
+                    });
+
+                    revealElements.forEach(el => observer.observe(el));
+                } else {
+                    revealElements.forEach(el => el.classList.add('is-visible'));
+                }
             });
 
-            // Re-remove class after view transition
             document.addEventListener('astro:after-swap', () => {
                 document.documentElement.classList.remove('no-transitions');
-            });
-
-            // Reveal on scroll (IntersectionObserver)
-            document.addEventListener('astro:page-load', () => {
-                const revealElements = document.querySelectorAll('.reveal:not(.is-visible)');
-                if (revealElements.length === 0) return;
-
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.1,
-                    rootMargin: '0px 0px -40px 0px'
-                });
-
-                revealElements.forEach(el => observer.observe(el));
             });
         </script>
 	</body>

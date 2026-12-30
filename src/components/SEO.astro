@@ -7,23 +7,49 @@ interface Props {
   type?: string;
 }
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const {
   title,
   description = "The BioAI Lab pioneers computational frameworks that decode, predict, and engineer complex biological systems through the convergence of metabolic engineering, systems biology, and AI.",
-  image = "/assets/images/og-image.jpg",
+  image = "/images/og-image.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   type = "website",
 } = Astro.props;
 
 const siteTitle = "BioAI Lab";
 const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
-const ogImageURL = new URL(image, Astro.site).href;
+const resolvedImagePath = image.startsWith('http')
+  ? image
+  : `${baseUrl}/${image.replace(/^\//, '')}`;
+const ogImageURL = new URL(resolvedImagePath, Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  name: "BioAI Lab",
+  description,
+  url: new URL(`${baseUrl}/`, Astro.site).href,
+  email: "a.islam@lboro.ac.uk",
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "Loughborough University",
+    department: "Department of Chemical Engineering",
+    url: "https://www.lboro.ac.uk/departments/chemical/",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Loughborough",
+    addressCountry: "GB",
+  },
+};
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+<link rel="icon" type="image/svg+xml" href={`${baseUrl}/favicon.svg`} />
+<link rel="sitemap" href={`${baseUrl}/sitemap-index.xml`} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->
@@ -40,10 +66,14 @@ const ogImageURL = new URL(image, Astro.site).href;
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageURL} />
+<meta property="og:site_name" content={siteTitle} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={fullTitle} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={ogImageURL} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

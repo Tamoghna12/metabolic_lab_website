@@ -12,18 +12,18 @@ const sortedPublications = allPublications.sort((a, b) => b.data.year - a.data.y
 <BaseLayout title="Publications" description="Research publications from the BioAI Lab.">
     <Header />
 
-    <main>
+    <main id="main-content" data-pagefind-body>
         <!-- Hero Section -->
-        <section class="hero py-24">
-            <div class="max-container text-center">
-                <span class="section-eyebrow mb-6 inline-block">Research Output</span>
-                <h1 class="text-5xl md:text-6xl font-bold mb-8 tracking-tight">Our <span class="text-primary">Publications</span></h1>
-                <p class="text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">Peer-reviewed research published in high-impact journals and international conferences.</p>
+        <section class="hero py-20">
+            <div class="max-container text-center relative z-10">
+                <span class="section-eyebrow mb-6 inline-flex">Research Output</span>
+                <h1 class="text-4xl md:text-6xl font-bold font-display mb-6 tracking-tight">Our <span class="text-primary">Publications</span></h1>
+                <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">Peer-reviewed research published in high-impact journals and international conferences.</p>
             </div>
         </section>
 
         <!-- Publications List -->
-        <section class="py-20">
+        <section class="py-16">
             <div class="max-container">
                 <PublicationList initialPublications={sortedPublications} client:load />
             </div>

@@ -7,19 +7,18 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro",
-    "legacy-server": "node legacy/server/server.js"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.1",
     "@astrojs/sitemap": "^3.7.2",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.4.1",
-    "express": "^4.21.2",
     "lucide-preact": "^0.477.0",
-    "preact": "^10.26.4"
+    "preact": "^10.26.4",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "nodemon": "^3.1.9",
     "pagefind": "^1.5.2"
   }
 }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Tamoghna12.github.io/metabolic_lab_website/sitemap-index.xml
