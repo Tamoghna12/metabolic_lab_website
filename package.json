@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "node --test tests/unit/content-integrity.test.mjs && astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test tests/unit/content-integrity.test.mjs"

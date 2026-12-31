@@ -21,8 +21,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Test, build, and upload your site
         uses: withastro/action@v3
-        with:
-          build-cmd: npm test && npm run build
 
   deploy:
     needs: build

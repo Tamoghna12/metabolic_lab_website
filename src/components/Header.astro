@@ -111,9 +111,10 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
 
     .brand-name {
         font-family: var(--font-display);
-        font-size: 1.35rem;
+        font-size: clamp(1.05rem, 1.8vw, 1.35rem);
         font-weight: 700;
         letter-spacing: -0.02em;
+        white-space: nowrap;
         background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -127,7 +128,15 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
         padding: 0.5rem 0.7rem;
         border-radius: var(--radius-md);
         font-size: 0.9rem;
+        white-space: nowrap;
         text-decoration: none;
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+        .nav-link {
+            padding: 0.45rem 0.5rem;
+            font-size: 0.85rem;
+        }
     }
 
     .nav-link:hover {
