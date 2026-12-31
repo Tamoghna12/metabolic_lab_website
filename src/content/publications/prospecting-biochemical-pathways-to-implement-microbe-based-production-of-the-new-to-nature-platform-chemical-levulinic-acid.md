@@ -5,6 +5,5 @@ venue: "ACS Synthetic Biology"
 year: 2021
 abstract: "Exploring biochemical pathways for sustainable production of levulinic acid using microbial systems, with applications in green chemistry and renewable resources."
 doi: "10.1021/acssynbio.0c00518"
+tags: ["Pathway Engineering", "Synthetic Biology", "Sustainable Bioprocessing"]
 ---
-
-Exploring biochemical pathways for sustainable production of levulinic acid using microbial systems, with applications in green chemistry and renewable resources. 

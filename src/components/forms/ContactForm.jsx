@@ -12,7 +12,7 @@ const SUBJECT_LABELS = {
 };
 
 function buildMailtoUrl({ name, email, subject, message }) {
-    const subjectText = `[BioAI Lab] ${SUBJECT_LABELS[subject] || 'Inquiry'} — ${name}`;
+    const subjectText = `[Bioengineering Lab] ${SUBJECT_LABELS[subject] || 'Inquiry'} — ${name}`;
     const bodyText = `Name: ${name}\nReply-To: ${email}\nTopic: ${SUBJECT_LABELS[subject] || subject}\n\n${message}`;
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
 }
@@ -67,7 +67,7 @@ export default function ContactForm() {
             } catch {
                 const fallbackUrl = buildMailtoUrl(payload);
                 setMailtoUrl(fallbackUrl);
-                setDraftText(`To: ${CONTACT_EMAIL}\nSubject: [BioAI Lab] ${SUBJECT_LABELS[payload.subject] || 'Inquiry'} — ${payload.name}\n\n${payload.message}\n\nFrom: ${payload.name} <${payload.email}>`);
+                setDraftText(`To: ${CONTACT_EMAIL}\nSubject: [Bioengineering Lab] ${SUBJECT_LABELS[payload.subject] || 'Inquiry'} — ${payload.name}\n\n${payload.message}\n\nFrom: ${payload.name} <${payload.email}>`);
                 setStatus('error');
                 setErrorMessage('We could not send your message automatically. Please send it directly using your email app or copy it below.');
             } finally {
@@ -80,7 +80,7 @@ export default function ContactForm() {
         // Never silently discard inquiries — open a pre-filled email draft and provide copy fallback.
         const url = buildMailtoUrl(payload);
         setMailtoUrl(url);
-        setDraftText(`To: ${CONTACT_EMAIL}\nSubject: [BioAI Lab] ${SUBJECT_LABELS[payload.subject] || 'Inquiry'} — ${payload.name}\n\n${payload.message}\n\nFrom: ${payload.name} <${payload.email}>`);
+        setDraftText(`To: ${CONTACT_EMAIL}\nSubject: [Bioengineering Lab] ${SUBJECT_LABELS[payload.subject] || 'Inquiry'} — ${payload.name}\n\n${payload.message}\n\nFrom: ${payload.name} <${payload.email}>`);
         setStatus('mailto');
         setIsLoading(false);
         window.location.href = url;

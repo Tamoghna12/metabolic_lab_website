@@ -14,14 +14,14 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                     class="w-11 h-11 rounded-xl"
                     aria-hidden="true"
                 />
-                <p class="font-display" style="font-size: 1.35rem; margin: 0; color: #fff;">BioAI Lab</p>
-                <p>Crafting intelligent, ethical, and sustainable biological systems at Loughborough University.</p>
+                <p class="font-display" style="font-size: 1.35rem; margin: 0; color: #fff;">Bioengineering Lab</p>
+                <p>Systems Biology · Bioinformatics · Synthetic Biology · Metabolic Engineering at Loughborough University.</p>
             </div>
             <div>
                 <h3 class="font-display">Discover</h3>
                 <div class="footer-nav">
-                    <a href={`${baseUrl}/research`}>Research areas</a>
-                    <a href={`${baseUrl}/#projects`}>Projects</a>
+                    <a href={`${baseUrl}/research`}>Research &amp; Open Science</a>
+                    <a href={`${baseUrl}/team`}>Team</a>
                     <a href={`${baseUrl}/publications`}>Publications</a>
                     <a href={`${baseUrl}/news`}>News</a>
                 </div>
@@ -30,14 +30,15 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
                 <h3 class="font-display">Connect</h3>
                 <div class="footer-nav">
                     <a href="mailto:a.islam@lboro.ac.uk">a.islam@lboro.ac.uk</a>
+                    <a href="https://github.com/bioengineeringlab" target="_blank" rel="noopener noreferrer">GitHub (bioengineeringlab)</a>
+                    <a href="https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">PI Google Scholar</a>
                     <a href="https://www.lboro.ac.uk/departments/chemical/" target="_blank" rel="noopener noreferrer">Chemical Engineering, Loughborough</a>
-                    <a href="https://linkedin.com/in/ahsan-islam" target="_blank" rel="noopener noreferrer">PI LinkedIn</a>
                     <a href={`${baseUrl}/#contact`}>Contact Us</a>
                 </div>
             </div>
         </div>
         <div class="footer-meta">
-            &copy; <span>{currentYear}</span> BioAI Lab, Loughborough University.
+            &copy; <span>{currentYear}</span> Bioengineering Lab, Department of Chemical Engineering, Loughborough University.
         </div>
     </div>
 </footer>

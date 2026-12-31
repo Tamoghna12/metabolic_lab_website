@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: Bioengineering Lab Website
+message: If you reuse the source code or structure of this laboratory website, please cite it using the metadata below.
+type: software
+authors:
+  - family-names: Islam
+    given-names: Ahsan
+    affiliation: Department of Chemical Engineering, Loughborough University
+    email: a.islam@lboro.ac.uk
+  - family-names: Das
+    given-names: Tamoghna
+    affiliation: Department of Chemical Engineering, Loughborough University
+    email: t.das@lboro.ac.uk
+repository-code: https://github.com/Tamoghna12/metabolic_lab_website
+url: https://github.com/bioengineeringlab
+license: MIT
+keywords:
+  - systems biology
+  - bioinformatics
+  - synthetic biology
+  - metabolic engineering
+  - loughborough university
+  - astro

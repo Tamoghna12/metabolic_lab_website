@@ -8,9 +8,18 @@ import Footer from '../../components/Footer.astro';
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 const teamMembers = await getCollection('team');
 const sortedTeam = teamMembers.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+
+const initialsFor = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
 ---
 
-<BaseLayout title="Team" description="Meet the multidisciplinary team of scientists and engineers at the BioAI Lab.">
+<BaseLayout title="Team" description="Meet the researchers of the Bioengineering Lab at Loughborough University.">
     <Header />
 
     <main id="main-content" class="py-16" data-pagefind-body>
@@ -18,28 +27,27 @@ const sortedTeam = teamMembers.sort((a, b) => (a.data.order || 0) - (b.data.orde
             <!-- Page Header -->
             <div class="section-header mb-12">
                 <span class="section-eyebrow">Our People</span>
-                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Meet the <span class="accent-highlight">BioAI Lab</span> Team</h1>
-                <p class="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">A multidisciplinary group of scientists, engineers, and students working at the intersection of metabolic engineering, systems biology, and artificial intelligence.</p>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Meet the <span class="accent-highlight">Bioengineering Lab</span> Team</h1>
+                <p class="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">A multidisciplinary group in the Department of Chemical Engineering at Loughborough University working across systems biology, bioinformatics, synthetic biology, and metabolic engineering.</p>
             </div>
 
-            <!-- Team Grid (balanced 2 columns for current team size) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 mb-16">
+            <!-- Team Grid (balanced 3 columns) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                 {sortedTeam.map((member, index) => (
                     <a href={`${baseUrl}/team/${member.id}`} class="team-profile-card card-surface p-8 flex flex-col items-center text-center group reveal" style={`transition-delay: ${index * 80}ms`}>
-                        <div class="w-36 h-36 rounded-full overflow-hidden mb-6 ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300 shadow-md">
+                        <div class="w-32 h-32 rounded-full overflow-hidden mb-6 ring-4 ring-primary/10 group-hover:ring-primary/30 transition-all duration-300 shadow-md bg-primary-soft">
                             {member.data.image ? (
                                 <img
                                     src={member.data.image}
                                     alt={member.data.name}
-                                    width="144"
-                                    height="144"
+                                    width="128"
+                                    height="128"
                                     loading="lazy"
-                                    referrerpolicy="no-referrer"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                 />
                             ) : (
-                                <div class="w-full h-full bg-primary-soft flex items-center justify-center text-4xl font-bold text-primary">
-                                    {member.data.name.split(' ').map(n => n[0]).join('')}
+                                <div class="w-full h-full flex items-center justify-center text-3xl font-bold font-display text-primary">
+                                    {initialsFor(member.data.name)}
                                 </div>
                             )}
                         </div>
@@ -75,7 +83,7 @@ const sortedTeam = teamMembers.sort((a, b) => (a.data.order || 0) - (b.data.orde
                     <Microscope size={32} aria-hidden="true" />
                 </div>
                 <h2 class="text-3xl font-bold font-display mb-4">Join Our Team</h2>
-                <p class="text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">We're always looking for motivated students and researchers passionate about advancing biological intelligence through computational methods.</p>
+                <p class="text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">We welcome enquiries from prospective PhD students, postdoctoral fellows, and collaborators working at the interface of metabolic engineering, synthetic biology, and computational modelling.</p>
                 <div class="flex flex-wrap gap-4 justify-center">
                     <a href={`${baseUrl}/#contact`} class="pill-button">Contact Us</a>
                     <a href={`${baseUrl}/research`} class="pill-button secondary">View Our Research</a>

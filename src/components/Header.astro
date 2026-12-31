@@ -17,7 +17,7 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
 <header class="site-header" id="top" data-pagefind-ignore>
     <div class="max-container nav-content">
         <div class="nav-left">
-            <a class="brand flex items-center gap-2.5" href={`${baseUrl}/`} aria-label="BioAI Lab home">
+            <a class="brand flex items-center gap-2.5" href={`${baseUrl}/`} aria-label="Bioengineering Lab home">
                 <img
                     src={`${baseUrl}/favicon.svg`}
                     alt=""
@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
                     class="w-7 h-7 flex-shrink-0 rounded-lg"
                     aria-hidden="true"
                 />
-                <span class="brand-name">BioAI Lab</span>
+                <span class="brand-name">Bioengineering Lab</span>
             </a>
         </div>
 
@@ -246,7 +246,7 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
 <script>
     declare global {
         interface Window {
-            __bioaiHeaderKeydown?: boolean;
+            __bioengHeaderKeydown?: boolean;
         }
     }
 
@@ -258,8 +258,8 @@ const currentPath = Astro.url.pathname.replace(baseUrl, '') || '/';
     };
 
     // Bind Escape listener once across view transitions
-    if (!window.__bioaiHeaderKeydown) {
-        window.__bioaiHeaderKeydown = true;
+    if (!window.__bioengHeaderKeydown) {
+        window.__bioengHeaderKeydown = true;
         document.addEventListener('keydown', (e) => {
             const menu = document.getElementById('mobile-menu');
             if (e.key === 'Escape' && menu && !menu.hasAttribute('hidden')) {

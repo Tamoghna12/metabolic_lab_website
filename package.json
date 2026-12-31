@@ -1,13 +1,14 @@
 {
-  "name": "bioai-lab",
+  "name": "bioengineering-lab",
   "version": "1.0.0",
-  "description": "Academic website for the BioAI Lab using Astro + Preact",
+  "description": "Academic website for the Bioengineering Lab (Department of Chemical Engineering, Loughborough University) built with Astro and Preact",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test tests/unit/content-integrity.test.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^4.1.1",

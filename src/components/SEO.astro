@@ -11,13 +11,13 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const {
   title,
-  description = "The BioAI Lab pioneers computational frameworks that decode, predict, and engineer complex biological systems through the convergence of metabolic engineering, systems biology, and AI.",
+  description = "The Bioengineering Lab at Loughborough University integrates systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.",
   image = "/images/og-image.png",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   type = "website",
 } = Astro.props;
 
-const siteTitle = "BioAI Lab";
+const siteTitle = "Bioengineering Lab";
 const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 const resolvedImagePath = image.startsWith('http')
   ? image
@@ -27,10 +27,16 @@ const ogImageURL = new URL(resolvedImagePath, Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ResearchOrganization",
-  name: "BioAI Lab",
+  name: "Bioengineering Lab",
   description,
   url: new URL(`${baseUrl}/`, Astro.site).href,
   email: "a.islam@lboro.ac.uk",
+  sameAs: [
+    "https://github.com/bioengineeringlab",
+    "https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam/",
+    "https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en",
+    "https://orcid.org/0009-0004-9627-3915",
+  ],
   parentOrganization: {
     "@type": "CollegeOrUniversity",
     name: "Loughborough University",

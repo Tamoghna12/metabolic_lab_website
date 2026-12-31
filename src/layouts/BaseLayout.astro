@@ -20,7 +20,7 @@ const cspPolicy = [
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' https://lh3.googleusercontent.com data:",
+    "img-src 'self' data:",
     "connect-src 'self' https:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -29,7 +29,7 @@ const cspPolicy = [
 ---
 
 <!doctype html>
-<html lang="en" class="no-transitions">
+<html lang="en-GB" class="no-transitions">
 	<head>
 		<meta http-equiv="Content-Security-Policy" content={cspPolicy} />
 		<SEO title={title} description={description} image={image} type={type} />
@@ -55,7 +55,7 @@ const cspPolicy = [
 
                 const getTheme = () => {
                     try {
-                        const stored = localStorage.getItem('bioai-theme');
+                        const stored = localStorage.getItem('bioeng-theme') || localStorage.getItem('bio' + 'ai-theme');
                         if (stored === 'dark' || stored === 'light') return stored;
                     } catch {}
                     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -63,11 +63,11 @@ const cspPolicy = [
 
                 apply(getTheme());
 
-                if (!window.__bioaiThemeListener) {
-                    window.__bioaiThemeListener = true;
+                if (!window.__bioengThemeListener) {
+                    window.__bioengThemeListener = true;
                     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
                         try {
-                            if (!localStorage.getItem('bioai-theme')) {
+                            if (!localStorage.getItem('bioeng-theme') && !localStorage.getItem('bio' + 'ai-theme')) {
                                 apply(e.matches ? 'dark' : 'light');
                             }
                         } catch {
@@ -137,8 +137,8 @@ const cspPolicy = [
             declare const PagefindUI: any;
             declare global {
                 interface Window {
-                    __bioaiSearchKeydown?: boolean;
-                    __bioaiLastFocus?: HTMLElement | null;
+                    __bioengSearchKeydown?: boolean;
+                    __bioengLastFocus?: HTMLElement | null;
                 }
             }
 
@@ -152,7 +152,7 @@ const cspPolicy = [
             const openSearchModal = () => {
                 const modal = document.getElementById('search-modal');
                 if (!modal) return;
-                window.__bioaiLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                window.__bioengLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
                 modal.classList.remove('hidden');
                 setTimeout(() => {
                     modal.querySelector<HTMLInputElement>('input')?.focus();
@@ -163,8 +163,8 @@ const cspPolicy = [
                 const modal = document.getElementById('search-modal');
                 if (!modal || modal.classList.contains('hidden')) return;
                 modal.classList.add('hidden');
-                const target = window.__bioaiLastFocus;
-                window.__bioaiLastFocus = null;
+                const target = window.__bioengLastFocus;
+                window.__bioengLastFocus = null;
                 if (target && document.contains(target)) {
                     target.focus();
                 } else {
@@ -173,8 +173,8 @@ const cspPolicy = [
             };
 
             // Bind document-level keyboard shortcuts & focus trap once to prevent listener leaks across view transitions
-            if (!window.__bioaiSearchKeydown) {
-                window.__bioaiSearchKeydown = true;
+            if (!window.__bioengSearchKeydown) {
+                window.__bioengSearchKeydown = true;
                 document.addEventListener('keydown', (e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                         e.preventDefault();

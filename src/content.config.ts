@@ -22,6 +22,8 @@ const projects = defineCollection({
     status: z.string(),
     image: z.string().optional(),
     doi: z.string().optional(),
+    theme: z.string().optional(),
+    repo: z.string().url().optional(),
     featured: z.boolean().default(false),
   }),
 });
@@ -35,8 +37,11 @@ const team = defineCollection({
     bio: z.string(),
     image: z.string().optional(),
     email: z.string().optional(),
-    website: z.string().optional(),
-    linkedin: z.string().optional(),
+    website: z.string().url().optional(),
+    linkedin: z.string().url().optional(),
+    github: z.string().url().optional(),
+    scholar: z.string().url().optional(),
+    orcid: z.string().url().optional(),
     qualifications: z.array(z.string()).optional(),
     achievements: z.array(z.string()).optional(),
     researchFocus: z.array(z.string()).optional(),
@@ -52,6 +57,8 @@ const news = defineCollection({
     date: z.string(),
     image: z.string().optional(),
     authors: z.string().optional(),
+    doi: z.string().optional(),
+    url: z.string().url().optional(),
   }),
 });
 

@@ -372,18 +372,6 @@
         font-size: 0.95rem;
     }
 
-    .footer-brand-mark {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, hsla(160 45% 62% / 0.28), hsla(28 80% 65% / 0.18));
-        border: 1px solid hsla(160 45% 62% / 0.35);
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        color: #ffffff;
-    }
-
     .footer-grid h3 {
         font-size: 1rem;
         font-weight: 600;

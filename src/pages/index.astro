@@ -21,8 +21,18 @@ const formatDate = (dateStr: string) => {
   return `${get('day')} ${month} ${get('year')}`;
 };
 
-const allFeatured = await getCollection('projects', ({ data }) => data.featured === true);
-const featuredProjects = allFeatured
+const initialsFor = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
+
+const allProjects = await getCollection('projects');
+const featuredProjects = allProjects
+  .filter(({ data }) => data.featured === true)
   .sort((a, b) => (a.data.status === 'Active' ? -1 : 1) - (b.data.status === 'Active' ? -1 : 1))
   .slice(0, 3);
 
@@ -44,9 +54,9 @@ const latestNews = newsItems
         <section id="projects" class="py-16 bg-surface/30">
             <div class="max-container">
                 <div class="section-header">
-                    <span class="section-eyebrow">Innovation</span>
+                    <span class="section-eyebrow">Research</span>
                     <h2 class="section-title">Featured Research Projects</h2>
-                    <p class="section-subtitle">Pioneering work at the intersection of computational modeling and experimental biology.</p>
+                    <p class="section-subtitle">Constraint-based metabolic modelling, synthetic biology, and reproducible computational workflows for sustainable bioprocessing.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -56,7 +66,7 @@ const latestNews = newsItems
                 </div>
 
                 <div class="mt-12 text-center">
-                    <a href={`${baseUrl}/research`} class="pill-button secondary">Explore All Projects ({allFeatured.length})</a>
+                    <a href={`${baseUrl}/research`} class="pill-button secondary">Explore All Projects ({allProjects.length})</a>
                 </div>
             </div>
         </section>
@@ -65,36 +75,33 @@ const latestNews = newsItems
             <div class="max-container">
                 <div class="section-header">
                     <span class="section-eyebrow">Team</span>
-                    <h2 class="section-title">Meet Our Experts</h2>
-                    <p class="section-subtitle">A multidisciplinary team of scientists and engineers dedicated to advancing biological intelligence.</p>
+                    <h2 class="section-title">Meet Our Researchers</h2>
+                    <p class="section-subtitle">A multidisciplinary team working across systems biology, bioinformatics, synthetic biology, and metabolic engineering.</p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {sortedTeam.map(member => (
-                        <article class="card-surface p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left hover:-translate-y-1 hover:shadow-lg transition-all">
-                            <div class="w-28 h-28 flex-shrink-0 rounded-full overflow-hidden bg-surface-alt ring-4 ring-primary/10">
+                        <article class="card-surface p-8 flex flex-col items-center text-center hover:-translate-y-1 hover:shadow-lg transition-all">
+                            <div class="w-24 h-24 flex-shrink-0 rounded-full overflow-hidden bg-primary-soft ring-4 ring-primary/10 mb-5">
                                 {member.data.image ? (
                                     <img
                                         src={member.data.image}
                                         alt={member.data.name}
-                                        width="112"
-                                        height="112"
+                                        width="96"
+                                        height="96"
                                         loading="lazy"
-                                        referrerpolicy="no-referrer"
                                         class="w-full h-full object-cover"
                                     />
                                 ) : (
-                                    <div class="w-full h-full flex items-center justify-center text-2xl font-bold text-primary bg-primary-soft">
-                                        {member.data.name.split(' ').map(n => n[0]).join('')}
+                                    <div class="w-full h-full flex items-center justify-center text-2xl font-bold font-display text-primary">
+                                        {initialsFor(member.data.name)}
                                     </div>
                                 )}
                             </div>
-                            <div class="flex-1 min-w-0">
-                                <span class="text-accent-dark dark:text-accent font-bold text-xs uppercase tracking-wider">{member.data.role}</span>
-                                <h3 class="text-2xl font-bold font-display mt-1 mb-2">{member.data.name}</h3>
-                                <p class="text-text-secondary text-sm mb-4 line-clamp-3">{member.data.bio}</p>
-                                <a href={`${baseUrl}/team/${member.id}`} class="text-primary hover:underline font-semibold text-sm">Read Full Bio →</a>
-                            </div>
+                            <span class="text-accent-dark dark:text-accent font-bold text-xs uppercase tracking-wider">{member.data.role}</span>
+                            <h3 class="text-xl font-bold font-display mt-1 mb-3">{member.data.name}</h3>
+                            <p class="text-text-secondary text-sm mb-5 line-clamp-3 flex-1">{member.data.bio}</p>
+                            <a href={`${baseUrl}/team/${member.id}`} class="text-primary hover:underline font-semibold text-sm mt-auto">Read Full Bio →</a>
                         </article>
                     ))}
                 </div>

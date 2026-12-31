@@ -7,7 +7,7 @@ export default function DarkModeToggle() {
 
     useEffect(() => {
         setMounted(true);
-        const stored = localStorage.getItem('bioai-theme');
+        const stored = localStorage.getItem('bioeng-theme') || localStorage.getItem('bio' + 'ai-theme');
         if (stored && (stored === 'dark' || stored === 'light')) {
             setTheme(stored);
         } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -19,7 +19,7 @@ export default function DarkModeToggle() {
         // Listen for system theme changes (only when user hasn't explicitly set a preference)
         const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
         const handleChange = (e) => {
-            if (!localStorage.getItem('bioai-theme')) {
+            if (!localStorage.getItem('bioeng-theme') && !localStorage.getItem('bio' + 'ai-theme')) {
                 const newTheme = e.matches ? 'dark' : 'light';
                 setTheme(newTheme);
                 if (newTheme === 'dark') {
@@ -44,7 +44,8 @@ export default function DarkModeToggle() {
 
     const toggleTheme = () => {
         const newTheme = theme === 'light' ? 'dark' : 'light';
-        localStorage.setItem('bioai-theme', newTheme);
+        localStorage.setItem('bioeng-theme', newTheme);
+        localStorage.removeItem('bio' + 'ai-theme');
         applyTheme(newTheme);
     };
 

@@ -5,6 +5,5 @@ venue: "PLoS ONE"
 year: 2014
 abstract: "Systems-level analysis providing new insights into the metabolic capabilities and regulatory mechanisms of Dehalococcoides mccartyi for bioremediation applications."
 doi: "10.1371/journal.pone.0094808"
+tags: ["Systems Biology", "Dehalococcoides", "Bioremediation"]
 ---
-
-Systems-level analysis providing new insights into the metabolic capabilities and regulatory mechanisms of Dehalococcoides mccartyi for bioremediation applications. 

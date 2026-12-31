@@ -5,6 +5,5 @@ venue: "FEMS Microbiology Reviews"
 year: 2021
 abstract: "Comprehensive review of the challenges and opportunities in engineering acetogenic bacteria for gas fermentation and sustainable chemical production."
 doi: "10.1093/femsre/fuab008"
+tags: ["Acetogens", "C1-Gas Fermentation", "Synthetic Biology"]
 ---
-
-Comprehensive review of the challenges and opportunities in engineering acetogenic bacteria for gas fermentation and sustainable chemical production. 

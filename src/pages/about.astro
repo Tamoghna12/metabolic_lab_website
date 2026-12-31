@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { Target, Eye, Dna, BarChart3, Cpu, Globe, HeartPulse, Zap, Recycle, FlaskConical, Leaf } from 'lucide-preact';
+import { Target, Eye, Network, Dna, Code2, Globe, Recycle, FlaskConical, Leaf, Zap, Users } from 'lucide-preact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -11,7 +11,7 @@ const allProjects = await getCollection('projects');
 const allPublications = await getCollection('publications');
 ---
 
-<BaseLayout title="About" description="Learn about the BioAI Lab — our mission, research philosophy, and impact.">
+<BaseLayout title="About" description="Learn about the Bioengineering Lab at Loughborough University — our mission, core research themes, collaborators, and impact.">
     <Header />
 
     <main id="main-content" data-pagefind-body>
@@ -19,8 +19,10 @@ const allPublications = await getCollection('publications');
         <section class="hero py-20">
             <div class="max-container text-center relative z-10">
                 <span class="section-eyebrow mb-6 inline-flex">About the Lab</span>
-                <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">Advancing <span class="accent-highlight">Biological Intelligence</span></h1>
-                <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">The BioAI Lab pioneers computational frameworks that decode, predict, and engineer complex biological systems through the convergence of metabolic engineering, systems biology, and AI.</p>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">About the <span class="accent-highlight">Bioengineering Lab</span></h1>
+                <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">
+                    Based in the Department of Chemical Engineering at Loughborough University, we integrate systems biology, bioinformatics, machine learning, and synthetic biology to design, model, and optimise microbial cell factories for sustainable bioprocessing.
+                </p>
             </div>
         </section>
 
@@ -33,46 +35,46 @@ const allPublications = await getCollection('publications');
                             <Target size={28} aria-hidden="true" />
                         </div>
                         <h2 class="text-2xl font-bold font-display mb-4">Our Mission</h2>
-                        <p class="text-text-secondary leading-relaxed">To develop next-generation computational frameworks that integrate metabolic modeling, machine learning, and systems biology to solve pressing challenges in biotechnology, sustainable production, and health.</p>
+                        <p class="text-text-secondary leading-relaxed">To integrate systems biology, bioinformatics, machine learning, and synthetic biology in order to design, model, and optimise microbial cell factories for sustainable bioprocessing and environmental stewardship.</p>
                     </div>
                     <div class="card-surface p-10">
                         <div class="w-14 h-14 rounded-2xl bg-accent/10 text-accent-dark dark:text-accent flex items-center justify-center mb-6">
                             <Eye size={28} aria-hidden="true" />
                         </div>
-                        <h2 class="text-2xl font-bold font-display mb-4">Our Vision</h2>
-                        <p class="text-text-secondary leading-relaxed">A future where intelligent biological systems — designed through computational prediction and validated experimentally — enable sustainable manufacturing, precision medicine, and deeper understanding of life's complexity.</p>
+                        <h2 class="text-2xl font-bold font-display mb-4">Open &amp; Reproducible Science</h2>
+                        <p class="text-text-secondary leading-relaxed">We adhere to FAIR research software principles across our public releases — version-controlling computational pipelines on GitHub, pinning reproducible environments, releasing code under MIT and datasets under CC-BY-4.0, and archiving releases with persistent Zenodo DOIs.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Research Philosophy -->
+        <!-- Core Research Themes -->
         <section class="py-16">
             <div class="max-container">
                 <div class="section-header mb-12">
-                    <span class="section-eyebrow">Our Foundation</span>
-                    <h2 class="section-title">Research Philosophy</h2>
-                    <p class="section-subtitle">Based in the Department of Chemical Engineering at Loughborough University, our work bridges quantitative modeling with real-world biochemical innovation.</p>
+                    <span class="section-eyebrow">Core Themes</span>
+                    <h2 class="section-title">Three Pillars of Research</h2>
+                    <p class="section-subtitle">Our group unites mechanistic modelling, experimental pathway engineering, and FAIR computational workflows.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {[
                         {
-                            Icon: Dna,
-                            title: 'Metabolic Engineering',
-                            description: 'Rational design of microbial pathways to manufacture chemicals, materials, and fuels from renewable or waste feedstocks.',
+                            Icon: Network,
+                            title: 'Constraint-Based & Hybrid Modelling',
+                            description: 'Genome-scale metabolic models (GEMs), flux balance analysis, and mechanistic–AI hybrid frameworks for strain optimisation.',
                             color: 'primary'
                         },
                         {
-                            Icon: BarChart3,
-                            title: 'Systems Biology',
-                            description: 'Genome-scale reconstructions and multi-omics integration to uncover how cellular networks adapt under industrial conditions.',
+                            Icon: Dna,
+                            title: 'Synthetic Biology & Pathway Engineering',
+                            description: 'Rational and data-driven design of biosynthetic pathways and regulatory circuits for sustainable biochemical production.',
                             color: 'accent'
                         },
                         {
-                            Icon: Cpu,
-                            title: 'Artificial Intelligence',
-                            description: 'Predictive modeling and digital twins that accelerate hypothesis testing, reduce experimental burden, and guide scale-up.',
+                            Icon: Code2,
+                            title: 'Computational Bioengineering & Reproducible Workflows',
+                            description: 'Open-source bioinformatics pipelines, automated analytical tooling, and FAIR-compliant research software.',
                             color: 'primary'
                         }
                     ].map(({ Icon, title, description, color }) => (
@@ -99,9 +101,9 @@ const allPublications = await getCollection('publications');
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {[
                         { number: String(allProjects.length), label: 'Research Projects' },
-                        { number: String(allPublications.length), label: 'Selected Publications' },
+                        { number: String(allPublications.length), label: 'Peer-Reviewed Articles' },
                         { number: String(teamMembers.length), label: 'Team Members' },
-                        { number: '3', label: 'Core Pillars' }
+                        { number: '3', label: 'Core Research Themes' }
                     ].map((stat) => (
                         <div class="text-center card-surface p-6">
                             <div class="text-4xl md:text-5xl font-bold font-display text-primary mb-2">{stat.number}</div>
@@ -112,7 +114,7 @@ const allPublications = await getCollection('publications');
             </div>
         </section>
 
-        <!-- Application Domains & Impact -->
+        <!-- Application Domains & Collaborators -->
         <section class="py-16">
             <div class="max-container">
                 <div class="section-header mb-12">
@@ -123,12 +125,12 @@ const allPublications = await getCollection('publications');
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                        { Icon: Globe, title: 'Climate & Carbon Capture', desc: 'Transforming industrial off-gases (CO, CO₂, H₂) into low-carbon chemical building blocks and sustainable fuels.' },
-                        { Icon: Recycle, title: 'Circular Bioeconomy', desc: 'Replacing fossil-derived plastics with biodegradable polymers produced from renewable biomass and waste streams.' },
+                        { Icon: Globe, title: 'C1-Gas & Carbon Capture', desc: 'Transforming industrial off-gases (CO, CO₂, H₂) into low-carbon chemical building blocks and sustainable fuels via acetogens and microbial electrosynthesis.' },
+                        { Icon: Recycle, title: 'Circular Bioeconomy & Plastics', desc: 'Bioinformatic bioprospecting of plastic-degrading enzymes and synthetic biology strategies for biodegradable green biopolymers.' },
                         { Icon: FlaskConical, title: 'Industrial Biomanufacturing', desc: 'Improving productivity, media efficiency, and robustness of commercial fermentation and cell culture processes.' },
-                        { Icon: Leaf, title: 'Environmental Bioremediation', desc: 'Decoding anaerobic microbial metabolism to detoxify persistent chlorinated pollutants in soil and groundwater.' },
-                        { Icon: Zap, title: 'Platform Chemicals', desc: 'Identifying viable biosynthetic routes for high-value, new-to-nature chemicals such as levulinic acid and MEG.' },
-                        { Icon: HeartPulse, title: 'Academic & Industry Partnerships', desc: 'Collaborating across UK and international universities and biopharma partners to translate models into practice.' }
+                        { Icon: Leaf, title: 'Environmental Bioremediation', desc: 'Decoding anaerobic microbial metabolism (including Dehalococcoides and ANAMMOX) to remediate persistent chlorinated and nitrogen pollutants.' },
+                        { Icon: Zap, title: 'Platform Chemicals', desc: 'Prospecting biosynthetic routes for renewable and new-to-nature platform chemicals such as levulinic acid and mono-ethylene glycol.' },
+                        { Icon: Users, title: 'Collaborators & Affiliations', desc: 'External collaborators include MIT and École Polytechnique Fédérale de Lausanne (EPFL). Professional affiliations: American Society for Microbiology (ASM) and Canadian Society for Chemical Engineering (CSChE).' }
                     ].map(({ Icon, title, desc }) => (
                         <div class="flex gap-5 p-6 card-surface group hover:-translate-y-1 transition-all">
                             <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -148,7 +150,7 @@ const allPublications = await getCollection('publications');
         <section class="py-16 bg-surface/30">
             <div class="max-container text-center">
                 <h2 class="text-3xl font-bold font-display mb-4">Interested in Working With Us?</h2>
-                <p class="text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">We welcome collaborations, student placements, and research partnerships. Get in touch to explore opportunities.</p>
+                <p class="text-text-secondary max-w-2xl mx-auto mb-8 leading-relaxed">We welcome enquiries from prospective PhD students, postdoctoral fellows, and academic or industrial collaborators.</p>
                 <div class="flex flex-wrap gap-4 justify-center">
                     <a href={`${baseUrl}/#contact`} class="pill-button">Get in Touch</a>
                     <a href={`${baseUrl}/team`} class="pill-button secondary">Meet the Team</a>

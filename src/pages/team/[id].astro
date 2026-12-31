@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Mail, Briefcase, Globe, GraduationCap, Award } from 'lucide-preact';
+import { Mail, Briefcase, Globe, Github, BookOpen, Award, GraduationCap } from 'lucide-preact';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -16,31 +16,39 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
+
+const initialsFor = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('');
 ---
 
-<BaseLayout title={data.name} description={`${data.name} - ${data.role} at BioAI Lab.`}>
+<BaseLayout title={data.name} description={`${data.name} — ${data.role} at the Bioengineering Lab, Loughborough University.`}>
     <Header />
 
     <main id="main-content" class="py-16" data-pagefind-body>
         <div class="max-container">
             <div class="flex flex-col lg:flex-row gap-12 items-start">
 
-                <!-- Left Sidebar: Photo & Quick Links -->
+                <!-- Left Sidebar: Photo / Monogram & Verified Profile Links -->
                 <aside class="lg:w-1/3 w-full lg:sticky lg:top-28">
                     <div class="card-surface p-8 overflow-hidden text-center lg:text-left">
-                        <div class="aspect-square max-w-[260px] mx-auto lg:max-w-none rounded-3xl overflow-hidden mb-6 shadow-lg ring-4 ring-primary/10 bg-surface-alt">
+                        <div class="aspect-square max-w-[220px] mx-auto lg:mx-0 lg:max-w-[240px] rounded-3xl overflow-hidden mb-6 shadow-md ring-4 ring-primary/10 bg-primary-soft">
                             {data.image ? (
                                 <img
                                     src={data.image}
                                     alt={data.name}
                                     width="400"
                                     height="400"
-                                    referrerpolicy="no-referrer"
                                     class="w-full h-full object-cover"
                                 />
                             ) : (
-                                <div class="w-full h-full flex items-center justify-center text-6xl font-bold text-primary bg-primary-soft">
-                                    {data.name.split(' ').map(n => n[0]).join('')}
+                                <div class="w-full h-full flex items-center justify-center text-6xl font-bold font-display text-primary">
+                                    {initialsFor(data.name)}
                                 </div>
                             )}
                         </div>
@@ -48,23 +56,41 @@ const { data } = entry;
                         <p class="text-primary font-bold text-lg mb-1">{data.role}</p>
                         <p class="text-text-secondary font-medium text-sm mb-6 leading-relaxed">{data.title}</p>
 
-                        <div class="space-y-2 pt-6 border-t border-border text-left">
+                        <div class="space-y-1.5 pt-6 border-t border-border text-left">
                             {data.email && (
-                                <a href={`mailto:${data.email}`} class="flex items-center gap-3 p-3 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                <a href={`mailto:${data.email}`} class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
                                     <Mail size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
                                     <span class="text-sm font-semibold break-all">{data.email}</span>
                                 </a>
                             )}
-                            {data.linkedin && (
-                                <a href={data.linkedin} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
-                                    <Briefcase size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
-                                    <span class="text-sm font-semibold">LinkedIn Profile</span>
+                            {data.website && (
+                                <a href={data.website} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                    <Globe size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
+                                    <span class="text-sm font-semibold">Loughborough Staff Profile</span>
                                 </a>
                             )}
-                            {data.website && (
-                                <a href={data.website} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
-                                    <Globe size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
-                                    <span class="text-sm font-semibold">University Profile</span>
+                            {data.github && (
+                                <a href={data.github} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                    <Github size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
+                                    <span class="text-sm font-semibold">GitHub Profile</span>
+                                </a>
+                            )}
+                            {data.scholar && (
+                                <a href={data.scholar} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                    <BookOpen size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
+                                    <span class="text-sm font-semibold">Google Scholar</span>
+                                </a>
+                            )}
+                            {data.orcid && (
+                                <a href={data.orcid} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                    <Award size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
+                                    <span class="text-sm font-semibold">ORCID</span>
+                                </a>
+                            )}
+                            {data.linkedin && (
+                                <a href={data.linkedin} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-primary/10 text-text-secondary hover:text-primary transition-colors">
+                                    <Briefcase size={18} class="flex-shrink-0 text-primary" aria-hidden="true" />
+                                    <span class="text-sm font-semibold">LinkedIn Profile</span>
                                 </a>
                             )}
                         </div>
@@ -85,16 +111,16 @@ const { data } = entry;
                 <div class="lg:w-2/3 w-full space-y-8">
                     <!-- Biography -->
                     <section class="card-surface p-8 md:p-10 relative overflow-hidden">
-                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Professional Summary</h2>
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Profile Overview</h2>
                         <div class="bio-prose text-lg text-text-secondary leading-relaxed">
                             <Content />
                         </div>
                     </section>
 
-                    <!-- Qualifications -->
+                    <!-- Qualifications & Career -->
                     {data.qualifications && data.qualifications.length > 0 && (
                         <section class="card-surface p-8 md:p-10">
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Academic Foundation</h2>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Academic Background &amp; Training</h2>
                             <div class="space-y-5">
                                 {data.qualifications.map(q => (
                                     <div class="flex gap-4 items-start group">
@@ -113,7 +139,7 @@ const { data } = entry;
                     <!-- Achievements -->
                     {data.achievements && data.achievements.length > 0 && (
                         <section class="card-surface p-8 md:p-10">
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Key Recognitions</h2>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Selected Honours &amp; Highlights</h2>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {data.achievements.map(a => (
                                     <div class="p-5 bg-surface-alt rounded-2xl border border-border hover:border-accent/40 transition-colors flex items-start gap-3">

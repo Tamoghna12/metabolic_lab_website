@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ExternalLink } from 'lucide-preact';
+import { ExternalLink, BookOpen } from 'lucide-preact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -10,7 +10,7 @@ const allPublications = await getCollection('publications');
 const sortedPublications = allPublications.sort((a, b) => b.data.year - a.data.year);
 ---
 
-<BaseLayout title="Publications" description="Selected peer-reviewed research publications from the BioAI Lab.">
+<BaseLayout title="Publications" description="Peer-reviewed journal publications from the Bioengineering Lab, Loughborough University.">
     <Header />
 
     <main id="main-content" data-pagefind-body>
@@ -18,17 +18,31 @@ const sortedPublications = allPublications.sort((a, b) => b.data.year - a.data.y
         <section class="hero py-20">
             <div class="max-container text-center relative z-10">
                 <span class="section-eyebrow mb-6 inline-flex">Research Output</span>
-                <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">Selected <span class="accent-highlight">Publications</span></h1>
-                <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed mb-6">Selected peer-reviewed research published in high-impact journals.</p>
-                <a
-                    href="https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                >
-                    View full publication record on Loughborough University
-                    <ExternalLink size={14} aria-hidden="true" />
-                </a>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">Peer-Reviewed <span class="accent-highlight">Publications</span></h1>
+                <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed mb-6">
+                    Journal articles from the Bioengineering Lab spanning genome-scale metabolic modelling, synthetic biology, C1-gas fermentation, and environmental microbiology.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a
+                        href="https://publications.lboro.ac.uk/publications/all/collated/cgmi2.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    >
+                        Loughborough University Publications Database
+                        <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    <span class="text-text-muted hidden sm:inline" aria-hidden="true">·</span>
+                    <a
+                        href="https://scholar.google.co.uk/citations?user=5YyHS5MAAAAJ&hl=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    >
+                        <BookOpen size={14} aria-hidden="true" />
+                        PI Google Scholar Profile
+                    </a>
+                </div>
             </div>
         </section>
 

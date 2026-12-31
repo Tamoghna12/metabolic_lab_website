@@ -5,6 +5,5 @@ venue: "Nature Metabolism"
 year: 2019
 abstract: "Demonstrating how combined substrate feeding strategies can enhance microbial metabolic efficiency and production yields in engineered systems."
 doi: "10.1038/s42255-019-0077-0"
+tags: ["Metabolic Engineering", "Systems Biology", "Sustainable Bioprocessing"]
 ---
-
-Demonstrating how combined substrate feeding strategies can enhance microbial metabolic efficiency and production yields in engineered systems. 

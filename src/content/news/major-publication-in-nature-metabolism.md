@@ -1,8 +1,7 @@
 ---
-title: "Major Publication in Nature Metabolism"
-summary: "Demonstrates synergistic substrate cofeeding strategies that enhance microbial metabolism efficiency in engineered systems."
+title: "Publication in Nature Metabolism"
+summary: "Demonstrates synergistic substrate cofeeding strategies that stimulate reductive metabolism and enhance microbial metabolic efficiency in engineered systems."
 date: "2019-06-25"
-authors: "Park, JO, Islam, MA, et al."
+doi: "10.1038/s42255-019-0077-0"
+authors: "Park, JO et al. (incl. Islam, MA)"
 ---
-
-Demonstrates synergistic substrate cofeeding strategies that enhance microbial metabolism efficiency in engineered systems.

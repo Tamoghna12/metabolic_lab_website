@@ -1,16 +1,29 @@
 ---
 name: "Tamoghna Das"
 role: "PhD Researcher"
-title: "UKRI Scholarship Student"
-bio: "Developing a digital twin of bioprocesses to optimize media and feeding strategies for industrial cell culture processes. Focus on high-throughput screening and multivariate data analysis to create predictive computational models. Previously completed MSc in Biochemical Engineering at UCL and Data Science at University of East Anglia."
-image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBzpllll19Q5vg3yGDpbV1vsIgU5IqfKkh5VoxfcVLOfQhUkSa5xWdS8aOwbVKS4LrsEWq55itlTFaSFHLedHTE0koPUEcMC4bK5ekD-p28tcxEoR-W56uilBG5sHJjwMYLy0NoFprcS60f_AeHbIxQa8vYFxFEo6uxcwvNDs0tX3o060ikjJ1HWv04-Uu9AIrSQYGr8TTztvvbqfQyx50dXJD4BedSk2OYQujBkWp7MtOGo9flGX1ePfo9sg-5QyMaiWlfgjdpk6o"
+title: "PhD Researcher in Computational Bioengineering"
+bio: "PhD researcher developing computational bioengineering, AI/ML, and cell factory modelling workflows, including digital twins and metabolic network analysis for sustainable bioprocessing."
 email: "t.das@lboro.ac.uk"
-website: "https://www.lboro.ac.uk/departments/chemical/staff/tamoghna-das"
-linkedin: "https://linkedin.com/in/tamoghna-das"
-qualifications: ["Ph.D., Biochemical Engineering, Loughborough University (Current)","M.Sc., Biochemical Engineering, University College London (Merit)","M.Sc., Data Science, University of East Anglia (Merit)","B.Tech., Biotechnology, Vellore Institute of Technology"]
-achievements: []
-researchFocus: ["Digital twin development","High-throughput screening","Multivariate data analysis","Media and feeding strategy optimization","Industrial bioprocess modeling"]
-order: 1
+github: "https://github.com/Tamoghna12"
+scholar: "https://scholar.google.com/citations?user=fnuuBMwAAAAJ&hl=en"
+linkedin: "https://www.linkedin.com/in/tamoghnadas12/"
+qualifications:
+  - "PhD Researcher, Biochemical Engineering, Loughborough University (Current)"
+  - "MSc, Biochemical Engineering, University College London (Merit)"
+  - "MSc, Data Science, University of East Anglia (Merit)"
+  - "BTech, Biotechnology, Vellore Institute of Technology"
+achievements:
+  - "Presenter, 49th FEBS Congress (Istanbul, 2025) — Systems-level metabolic modelling of Clostridium botulinum"
+  - "Presenter, IChemE ChemEngDay UK Conference (Sheffield, 2025) — Pan-genome and phylogenetic analysis of Clostridium botulinum"
+researchFocus:
+  - "Computational Bioengineering"
+  - "AI & Machine Learning"
+  - "Cell Factory Modelling"
+  - "Digital Twins"
+  - "Bioprocess Optimisation"
+order: 2
 ---
 
-Developing a digital twin of bioprocesses to optimize media and feeding strategies for industrial cell culture processes. Focus on high-throughput screening and multivariate data analysis to create predictive computational models. Previously completed MSc in Biochemical Engineering at UCL and Data Science at University of East Anglia.
+Tamoghna Das is a PhD Researcher in the Bioengineering Lab in the Department of Chemical Engineering at Loughborough University. Drawing on postgraduate training in both biochemical engineering (UCL) and data science (University of East Anglia), his work integrates AI/ML methods, multivariate data analysis, and genome-scale modelling to understand cellular behaviour and optimise bioprocess and cell factory performance.
+
+In 2025, he presented his systems-level metabolic modelling and pan-genome analysis of *Clostridium botulinum* at both the 49th Federation of European Biochemical Societies (FEBS) Congress in Istanbul and the IChemE Chemical Engineering Day (ChemEngDay) UK Conference in Sheffield.
