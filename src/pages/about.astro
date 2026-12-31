@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Target, Eye, Dna, BarChart3, Cpu, Globe, HeartPulse, Zap, Recycle, FlaskConical, Leaf } from 'lucide-preact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -18,7 +19,7 @@ const allPublications = await getCollection('publications');
         <section class="hero py-20">
             <div class="max-container text-center relative z-10">
                 <span class="section-eyebrow mb-6 inline-flex">About the Lab</span>
-                <h1 class="text-4xl md:text-6xl font-bold font-display mb-6 tracking-tight">Advancing <span class="text-primary">Biological Intelligence</span></h1>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-6 tracking-tight">Advancing <span class="accent-highlight">Biological Intelligence</span></h1>
                 <p class="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">The BioAI Lab pioneers computational frameworks that decode, predict, and engineer complex biological systems through the convergence of metabolic engineering, systems biology, and AI.</p>
             </div>
         </section>
@@ -28,12 +29,16 @@ const allPublications = await getCollection('publications');
             <div class="max-container">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <div class="card-surface p-10">
-                        <div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-2xl mb-6" aria-hidden="true">🎯</div>
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+                            <Target size={28} aria-hidden="true" />
+                        </div>
                         <h2 class="text-2xl font-bold font-display mb-4">Our Mission</h2>
                         <p class="text-text-secondary leading-relaxed">To develop next-generation computational frameworks that integrate metabolic modeling, machine learning, and systems biology to solve pressing challenges in biotechnology, sustainable production, and health.</p>
                     </div>
                     <div class="card-surface p-10">
-                        <div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center text-2xl mb-6" aria-hidden="true">🔭</div>
+                        <div class="w-14 h-14 rounded-2xl bg-accent/10 text-accent-dark dark:text-accent flex items-center justify-center mb-6">
+                            <Eye size={28} aria-hidden="true" />
+                        </div>
                         <h2 class="text-2xl font-bold font-display mb-4">Our Vision</h2>
                         <p class="text-text-secondary leading-relaxed">A future where intelligent biological systems — designed through computational prediction and validated experimentally — enable sustainable manufacturing, precision medicine, and deeper understanding of life's complexity.</p>
                     </div>
@@ -45,38 +50,38 @@ const allPublications = await getCollection('publications');
         <section class="py-16">
             <div class="max-container">
                 <div class="section-header mb-12">
-                    <span class="section-eyebrow">Our Approach</span>
+                    <span class="section-eyebrow">Our Foundation</span>
                     <h2 class="section-title">Research Philosophy</h2>
-                    <p class="section-subtitle">We operate at the nexus of three primary domains, ensuring a holistic approach to biological problem-solving.</p>
+                    <p class="section-subtitle">Based in the Department of Chemical Engineering at Loughborough University, our work bridges quantitative modeling with real-world biochemical innovation.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {[
                         {
-                            icon: '🧬',
+                            Icon: Dna,
                             title: 'Metabolic Engineering',
-                            description: 'Design and construction of novel metabolic pathways for sustainable production of chemicals, materials, and fuels through computational strain design and experimental validation.',
+                            description: 'Rational design of microbial pathways to manufacture chemicals, materials, and fuels from renewable or waste feedstocks.',
                             color: 'primary'
                         },
                         {
-                            icon: '📊',
+                            Icon: BarChart3,
                             title: 'Systems Biology',
-                            description: 'Genome-scale metabolic reconstructions and multi-omics integration to understand biological systems at a holistic level, from single organisms to complex communities.',
+                            description: 'Genome-scale reconstructions and multi-omics integration to uncover how cellular networks adapt under industrial conditions.',
                             color: 'accent'
                         },
                         {
-                            icon: '🤖',
+                            Icon: Cpu,
                             title: 'Artificial Intelligence',
-                            description: 'Machine learning, digital twins, and predictive modeling to optimize bioprocesses, predict metabolic behavior, and accelerate the design-build-test cycle in synthetic biology.',
+                            description: 'Predictive modeling and digital twins that accelerate hypothesis testing, reduce experimental burden, and guide scale-up.',
                             color: 'primary'
                         }
-                    ].map((area) => (
+                    ].map(({ Icon, title, description, color }) => (
                         <div class="card-surface p-8 group hover:-translate-y-1 transition-all duration-300">
-                            <div class={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-6 ${area.color === 'accent' ? 'bg-accent/10' : 'bg-primary/10'}`} aria-hidden="true">
-                                {area.icon}
+                            <div class={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${color === 'accent' ? 'bg-accent/10 text-accent-dark dark:text-accent' : 'bg-primary/10 text-primary'}`}>
+                                <Icon size={28} aria-hidden="true" />
                             </div>
-                            <h3 class="text-xl font-bold font-display mb-3">{area.title}</h3>
-                            <p class="text-text-secondary text-sm leading-relaxed">{area.description}</p>
+                            <h3 class="text-xl font-bold font-display mb-3">{title}</h3>
+                            <p class="text-text-secondary text-sm leading-relaxed">{description}</p>
                         </div>
                     ))}
                 </div>
@@ -91,12 +96,12 @@ const allPublications = await getCollection('publications');
                     <h2 class="section-title">Lab at a Glance</h2>
                 </div>
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                     {[
                         { number: String(allProjects.length), label: 'Research Projects' },
-                        { number: String(allPublications.length), label: 'Publications' },
+                        { number: String(allPublications.length), label: 'Selected Publications' },
                         { number: String(teamMembers.length), label: 'Team Members' },
-                        { number: '3', label: 'Research Domains' }
+                        { number: '3', label: 'Core Pillars' }
                     ].map((stat) => (
                         <div class="text-center card-surface p-6">
                             <div class="text-4xl md:text-5xl font-bold font-display text-primary mb-2">{stat.number}</div>
@@ -107,30 +112,31 @@ const allPublications = await getCollection('publications');
             </div>
         </section>
 
-        <!-- Key Research Areas -->
+        <!-- Application Domains & Impact -->
         <section class="py-16">
             <div class="max-container">
                 <div class="section-header mb-12">
-                    <span class="section-eyebrow">Focus Areas</span>
-                    <h2 class="section-title">What We Work On</h2>
+                    <span class="section-eyebrow">Real-World Reach</span>
+                    <h2 class="section-title">Application Domains</h2>
+                    <p class="section-subtitle">Where our computational models and engineered organisms aim to deliver measurable impact.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
-                        { icon: '🔄', title: 'Digital Twins for Bioprocesses', desc: 'Real-time virtual replicas that model, monitor, and optimize industrial fermentation processes.' },
-                        { icon: '🧪', title: 'Sustainable Bioproduction', desc: 'Engineering microbes to produce green biopolymers, platform chemicals, and biofuels from renewable feedstocks.' },
-                        { icon: '💨', title: 'C1 Gas Fermentation', desc: 'Harnessing acetogenic bacteria to convert industrial waste gases (CO, CO₂, H₂) into valuable products.' },
-                        { icon: '🔬', title: 'Metabolic Network Analysis', desc: 'Systems-level reconstruction and analysis of microbial metabolism for rational engineering strategies.' },
-                        { icon: '📈', title: 'AI-Driven Optimization', desc: 'Machine learning models for predicting metabolic fluxes, gene expression, and process outcomes.' },
-                        { icon: '🌿', title: 'Environmental Bioremediation', desc: 'Computational design of microbial systems for degrading environmental pollutants.' }
-                    ].map((area) => (
+                        { Icon: Globe, title: 'Climate & Carbon Capture', desc: 'Transforming industrial off-gases (CO, CO₂, H₂) into low-carbon chemical building blocks and sustainable fuels.' },
+                        { Icon: Recycle, title: 'Circular Bioeconomy', desc: 'Replacing fossil-derived plastics with biodegradable polymers produced from renewable biomass and waste streams.' },
+                        { Icon: FlaskConical, title: 'Industrial Biomanufacturing', desc: 'Improving productivity, media efficiency, and robustness of commercial fermentation and cell culture processes.' },
+                        { Icon: Leaf, title: 'Environmental Bioremediation', desc: 'Decoding anaerobic microbial metabolism to detoxify persistent chlorinated pollutants in soil and groundwater.' },
+                        { Icon: Zap, title: 'Platform Chemicals', desc: 'Identifying viable biosynthetic routes for high-value, new-to-nature chemicals such as levulinic acid and MEG.' },
+                        { Icon: HeartPulse, title: 'Academic & Industry Partnerships', desc: 'Collaborating across UK and international universities and biopharma partners to translate models into practice.' }
+                    ].map(({ Icon, title, desc }) => (
                         <div class="flex gap-5 p-6 card-surface group hover:-translate-y-1 transition-all">
-                            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-2xl flex-shrink-0 group-hover:bg-primary/20 transition-colors" aria-hidden="true">
-                                {area.icon}
+                            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <Icon size={24} aria-hidden="true" />
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold font-display mb-2 group-hover:text-primary transition-colors">{area.title}</h3>
-                                <p class="text-text-secondary text-sm leading-relaxed">{area.desc}</p>
+                                <h3 class="text-lg font-bold font-display mb-2 group-hover:text-primary transition-colors">{title}</h3>
+                                <p class="text-text-secondary text-sm leading-relaxed">{desc}</p>
                             </div>
                         </div>
                     ))}

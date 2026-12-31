@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'preact/hooks';
+import { Search } from 'lucide-preact';
 
 export default function PublicationList({ initialPublications }) {
     const [selectedYear, setSelectedYear] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [expandedAbstract, setExpandedAbstract] = useState(null);
     const [copiedId, setCopiedId] = useState(null);
+    const [copyErrorId, setCopyErrorId] = useState(null);
 
     const years = useMemo(() =>
         [...new Set(initialPublications.map(p => p.data.year))].sort((a, b) => b - a),
@@ -40,10 +42,14 @@ export default function PublicationList({ initialPublications }) {
   year={${pub.data.year}},
   doi={${pub.data.doi || ''}}
 }`;
+        setCopyErrorId(null);
         navigator.clipboard.writeText(bibtex).then(() => {
             setCopiedId(pub.id);
             setTimeout(() => setCopiedId((prev) => (prev === pub.id ? null : prev)), 2500);
-        }).catch(() => {});
+        }).catch(() => {
+            setCopyErrorId(pub.id);
+            setTimeout(() => setCopyErrorId((prev) => (prev === pub.id ? null : prev)), 3000);
+        });
     };
 
     return (
@@ -76,7 +82,7 @@ export default function PublicationList({ initialPublications }) {
                         <div class="flex flex-col gap-1.5">
                             <button
                                 type="button"
-                                class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${selectedYear === 'all' ? 'bg-primary text-white font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
+                                class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${selectedYear === 'all' ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
                                 onClick={() => setSelectedYear('all')}
                                 aria-pressed={selectedYear === 'all'}
                             >
@@ -89,13 +95,13 @@ export default function PublicationList({ initialPublications }) {
                                     <button
                                         key={year}
                                         type="button"
-                                        class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${isSelected ? 'bg-primary text-white font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
+                                        class={`text-left px-4 py-2.5 rounded-lg transition-all text-sm font-medium cursor-pointer ${isSelected ? 'bg-primary text-text-inverse font-bold shadow-sm' : 'hover:bg-surface-alt text-text-secondary'}`}
                                         onClick={() => setSelectedYear(year.toString())}
                                         aria-pressed={isSelected}
                                     >
                                         <span class="flex justify-between items-center">
                                             <span>{year}</span>
-                                            <span class="text-xs opacity-75">{count}</span>
+                                            <span class={`text-xs ${isSelected ? 'opacity-90' : 'opacity-75'}`}>{count}</span>
                                         </span>
                                     </button>
                                 );
@@ -113,12 +119,14 @@ export default function PublicationList({ initialPublications }) {
             {/* Main List */}
             <div class="flex-grow min-w-0">
                 <span class="sr-only" aria-live="polite">
-                    {copiedId ? 'BibTeX citation copied to clipboard.' : ''}
+                    {copiedId ? 'BibTeX citation copied to clipboard.' : copyErrorId ? 'Could not copy BibTeX citation automatically.' : ''}
                 </span>
 
                 {filteredPublications.length === 0 ? (
-                    <div class="card-surface text-center py-16 px-6">
-                        <div class="text-5xl mb-4" aria-hidden="true">🔍</div>
+                    <div class="card-surface text-center py-16 px-6 flex flex-col items-center">
+                        <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-4">
+                            <Search size={28} aria-hidden="true" />
+                        </div>
                         <h3 class="text-xl font-bold font-display mb-2">No publications found</h3>
                         <p class="text-text-secondary text-sm">Try adjusting your search or filter criteria.</p>
                     </div>
@@ -131,7 +139,7 @@ export default function PublicationList({ initialPublications }) {
                             >
                                 <div class="flex justify-between items-start gap-4 mb-3">
                                     <h3 class="font-bold font-display text-xl leading-snug text-text">{pub.data.title}</h3>
-                                    <span class="flex-shrink-0 bg-accent/15 text-accent font-bold px-3 py-1 rounded-full text-sm">{pub.data.year}</span>
+                                    <span class="flex-shrink-0 bg-accent/15 text-accent-dark dark:text-accent font-bold px-3 py-1 rounded-full text-sm">{pub.data.year}</span>
                                 </div>
                                 <p class="text-text-secondary italic mb-4 text-sm leading-relaxed">{pub.data.authors}</p>
 
@@ -190,13 +198,13 @@ export default function PublicationList({ initialPublications }) {
                                     <button
                                         type="button"
                                         onClick={() => handleCopyBibTeX(pub)}
-                                        class="text-sm font-semibold flex items-center gap-1.5 text-text-secondary hover:text-primary transition-colors px-3 py-2 rounded-lg hover:bg-primary/10 cursor-pointer"
+                                        class={`text-sm font-semibold flex items-center gap-1.5 transition-colors px-3 py-2 rounded-lg cursor-pointer ${copyErrorId === pub.id ? 'text-error bg-error/10' : 'text-text-secondary hover:text-primary hover:bg-primary/10'}`}
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                         </svg>
-                                        {copiedId === pub.id ? 'Copied BibTeX!' : 'Copy BibTeX'}
+                                        {copiedId === pub.id ? 'Copied BibTeX!' : copyErrorId === pub.id ? 'Copy failed' : 'Copy BibTeX'}
                                     </button>
                                 </div>
                             </article>

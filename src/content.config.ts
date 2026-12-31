@@ -21,6 +21,7 @@ const projects = defineCollection({
     summary: z.string(),
     status: z.string(),
     image: z.string().optional(),
+    doi: z.string().optional(),
     featured: z.boolean().default(false),
   }),
 });

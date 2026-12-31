@@ -63,7 +63,7 @@ export default function DarkModeToggle() {
             {theme === 'light' ? (
                 <Moon size={18} class="text-text-secondary hover:text-primary transition-colors" />
             ) : (
-                <Sun size={18} class="text-accent hover:text-yellow-400 transition-colors" />
+                <Sun size={18} class="text-accent hover:text-accent-light transition-colors" />
             )}
         </button>
     );

@@ -8,8 +8,8 @@ email: "a.islam@lboro.ac.uk"
 website: "https://www.lboro.ac.uk/departments/chemical/staff/ahsan-islam"
 linkedin: "https://linkedin.com/in/ahsan-islam"
 qualifications: ["Ph.D., Chemical Engineering and Applied Chemistry, University of Toronto, 2014","M. Sc., Chemical Engineering, Imperial College London, 2005","B. Sc. Eng., Chemical Engineering, BUET, 2003"]
-achievements: ["30+ peer-reviewed publications","Nature Metabolism lead author, 2019","Multiple prestigious research fellowships","UKRI Scholarship for PhD studies"]
-researchFocus: []
+achievements: ["30+ peer-reviewed publications","Nature Metabolism co-author, 2019","Multiple prestigious research fellowships"]
+researchFocus: ["Metabolic Engineering","Synthetic Biology","Constraint-Based Modeling","C1-Gas Fermentation","Platform Chemicals"]
 order: 0
 ---
 

@@ -84,6 +84,11 @@
     border-top: 1px solid var(--color-border);
 }
 
+:root[data-theme='dark'] .pagefind-ui__search-input::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 1;
+}
+
 html,
 body {
     transition: background-color 0.25s ease, color 0.25s ease;

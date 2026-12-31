@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { MapPin, Mail, Building2 } from 'lucide-preact';
 
 const CONTACT_EMAIL = 'a.islam@lboro.ac.uk';
 const CONTACT_ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
@@ -21,7 +22,7 @@ export default function ContactForm() {
     const [errorMessage, setErrorMessage] = useState('');
     const [mailtoUrl, setMailtoUrl] = useState('');
     const [draftText, setDraftText] = useState('');
-    const [copied, setCopied] = useState(false);
+    const [copyState, setCopyState] = useState('idle');
     const [isLoading, setIsLoading] = useState(false);
 
     const handleSubmit = async (e) => {
@@ -44,7 +45,7 @@ export default function ContactForm() {
         setIsLoading(true);
         setStatus('');
         setErrorMessage('');
-        setCopied(false);
+        setCopyState('idle');
 
         if (CONTACT_ENDPOINT) {
             try {
@@ -88,9 +89,11 @@ export default function ContactForm() {
     const handleCopyDraft = () => {
         if (!draftText) return;
         navigator.clipboard.writeText(draftText).then(() => {
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2500);
-        }).catch(() => {});
+            setCopyState('copied');
+            setTimeout(() => setCopyState('idle'), 2500);
+        }).catch(() => {
+            setCopyState('error');
+        });
     };
 
     return (
@@ -108,21 +111,27 @@ export default function ContactForm() {
                             <h3 class="text-xl font-bold mb-6 font-display">Contact Information</h3>
                             <div class="space-y-6">
                                 <div class="flex items-start gap-4">
-                                    <span class="text-2xl mt-0.5" aria-hidden="true">📍</span>
+                                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                                        <MapPin size={20} aria-hidden="true" />
+                                    </div>
                                     <div>
                                         <p class="font-bold mb-1">Location</p>
                                         <p class="text-text-secondary text-sm">Loughborough University, UK</p>
                                     </div>
                                 </div>
                                 <div class="flex items-start gap-4">
-                                    <span class="text-2xl mt-0.5" aria-hidden="true">📧</span>
+                                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                                        <Mail size={20} aria-hidden="true" />
+                                    </div>
                                     <div>
                                         <p class="font-bold mb-1">Email</p>
                                         <a href={`mailto:${CONTACT_EMAIL}`} class="text-primary hover:underline text-sm font-medium">{CONTACT_EMAIL}</a>
                                     </div>
                                 </div>
                                 <div class="flex items-start gap-4">
-                                    <span class="text-2xl mt-0.5" aria-hidden="true">🌐</span>
+                                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                                        <Building2 size={20} aria-hidden="true" />
+                                    </div>
                                     <div>
                                         <p class="font-bold mb-1">Department</p>
                                         <p class="text-text-secondary text-sm">Department of Chemical Engineering</p>
@@ -176,9 +185,14 @@ export default function ContactForm() {
                                     <div class="flex flex-wrap gap-3">
                                         <a href={mailtoUrl} class="pill-button small">Open Email App</a>
                                         <button type="button" onClick={handleCopyDraft} class="small-pill">
-                                            {copied ? 'Copied!' : 'Copy Message'}
+                                            {copyState === 'copied' ? 'Copied!' : copyState === 'error' ? 'Copy failed' : 'Copy Message'}
                                         </button>
                                     </div>
+                                    {copyState === 'error' && (
+                                        <p class="text-xs text-error">
+                                            Could not copy automatically — please use Open Email App or email {CONTACT_EMAIL} directly.
+                                        </p>
+                                    )}
                                 </div>
                             )}
 
@@ -188,15 +202,31 @@ export default function ContactForm() {
                                     <div class="flex flex-wrap gap-3">
                                         <a href={mailtoUrl} class="pill-button small">Open Email App</a>
                                         <button type="button" onClick={handleCopyDraft} class="small-pill">
-                                            {copied ? 'Copied!' : 'Copy Message'}
+                                            {copyState === 'copied' ? 'Copied!' : copyState === 'error' ? 'Copy failed' : 'Copy Message'}
                                         </button>
                                     </div>
+                                    {copyState === 'error' && (
+                                        <p class="text-xs text-error">
+                                            Could not copy automatically — please use Open Email App or email {CONTACT_EMAIL} directly.
+                                        </p>
+                                    )}
                                 </div>
                             )}
 
                             <button type="submit" class="pill-button w-full" disabled={isLoading}>
-                                {isLoading ? 'Sending...' : CONTACT_ENDPOINT ? 'Send Message' : 'Prepare Email'}
+                                {isLoading ? (
+                                    <>
+                                        <span class="spinner" aria-hidden="true"></span>
+                                        <span>Sending...</span>
+                                    </>
+                                ) : CONTACT_ENDPOINT ? 'Send Message' : 'Prepare Email'}
                             </button>
+
+                            {!CONTACT_ENDPOINT && (
+                                <p class="mt-3 text-xs text-text-tertiary text-center">
+                                    Opens a pre-filled email draft in your default email client — no data is stored on this site.
+                                </p>
+                            )}
                         </form>
                     </div>
                 </div>

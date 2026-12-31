@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Bell } from 'lucide-preact';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -8,19 +9,32 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 const resolveImage = (img?: string) =>
     img ? (img.startsWith('http') ? img : `${baseUrl}/${img.replace(/^\//, '')}`) : null;
 
+const formatDate = (dateStr: string) => {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }).formatToParts(new Date(dateStr));
+    const get = (type: string) => parts.find(p => p.type === type)?.value ?? '';
+    const month = get('month').slice(0, 3);
+    return `${get('day')} ${month} ${get('year')}`;
+};
+
 const newsItems = await getCollection('news');
 const sortedNews = newsItems.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
 // Group by year
 const newsByYear: Record<string, typeof sortedNews> = {};
 sortedNews.forEach(item => {
-    const year = new Date(item.data.date).getFullYear().toString();
+    const year = new Date(item.data.date).getUTCFullYear().toString();
     if (!newsByYear[year]) newsByYear[year] = [];
     newsByYear[year].push(item);
 });
 
 // Explicitly sort descending because JS iterates integer-like object keys ascending
 const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b) - Number(a));
+let globalIndex = 0;
 ---
 
 <BaseLayout title="News" description="Latest updates and announcements from the BioAI Lab.">
@@ -31,7 +45,7 @@ const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b
             <!-- Page Header -->
             <div class="section-header mb-14">
                 <span class="section-eyebrow">Updates</span>
-                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Lab <span class="text-primary">News</span> &amp; Events</h1>
+                <h1 class="text-4xl md:text-5xl font-bold font-display mb-4 tracking-tight">Lab <span class="accent-highlight">News</span> &amp; Events</h1>
                 <p class="text-lg text-text-secondary max-w-3xl mx-auto leading-relaxed">Stay up to date with our latest announcements, publications, achievements, and lab activities.</p>
             </div>
 
@@ -44,19 +58,20 @@ const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b
                     <div class="mb-14 last:mb-0">
                         {/* Year Badge */}
                         <div class="relative flex items-center justify-start md:justify-center pl-10 md:pl-0 mb-8">
-                            <span class="bg-primary text-white text-sm font-bold px-5 py-1.5 rounded-full relative z-10 shadow-md">{year}</span>
+                            <span class="bg-primary text-text-inverse text-sm font-bold px-5 py-1.5 rounded-full relative z-10 shadow-md">{year}</span>
                         </div>
 
                         {/* News Items for this Year */}
                         <div class="space-y-8">
-                            {items.map((item, index) => {
-                                const date = new Date(item.data.date);
-                                const formattedDate = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-                                const isLeft = index % 2 === 0;
+                            {items.map((item) => {
+                                const isLeft = globalIndex % 2 === 0;
+                                const delay = globalIndex * 60;
+                                globalIndex += 1;
+                                const formattedDate = formatDate(item.data.date);
                                 const imgUrl = resolveImage(item.data.image);
 
                                 return (
-                                    <article class="relative flex flex-col md:flex-row reveal" style={`transition-delay: ${(yearIndex * 100 + index * 60)}ms`}>
+                                    <article class="relative flex flex-col md:flex-row reveal" style={`transition-delay: ${delay}ms`}>
                                         {/* Timeline Dot */}
                                         <div class="absolute left-4 md:left-1/2 w-3.5 h-3.5 bg-primary rounded-full border-4 border-background -translate-x-1/2 z-10 top-7" aria-hidden="true"></div>
 
@@ -84,9 +99,11 @@ const sortedYearEntries = Object.entries(newsByYear).sort(([a], [b]) => Number(b
                 ))}
             </div>
 
-            <!-- Subscribe CTA -->
-            <section class="mt-20 card-surface p-10 text-center bg-gradient-to-br from-primary/5 to-accent/5 border-primary/15">
-                <div class="text-4xl mb-4" aria-hidden="true">📬</div>
+            <!-- Stay Updated CTA -->
+            <section class="mt-20 card-surface p-10 text-center bg-gradient-to-br from-primary/5 to-accent/5 border-primary/15 max-w-4xl mx-auto">
+                <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-5">
+                    <Bell size={28} aria-hidden="true" />
+                </div>
                 <h2 class="text-2xl font-bold font-display mb-3">Stay Updated</h2>
                 <p class="text-text-secondary max-w-xl mx-auto mb-6 text-sm">Interested in our latest research updates or collaborating with the lab? Reach out directly.</p>
                 <a href={`${baseUrl}/#contact`} class="pill-button">Contact Us</a>

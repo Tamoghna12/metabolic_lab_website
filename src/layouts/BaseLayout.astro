@@ -36,7 +36,7 @@ const cspPolicy = [
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
 
         <!-- Pagefind search -->
         <link href={`${baseUrl}/pagefind/pagefind-ui.css`} rel="stylesheet" />
@@ -98,7 +98,7 @@ const cspPolicy = [
 	<body class="bg-background text-text">
         <a
             href="#main-content"
-            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[4000] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-white focus:font-semibold focus:shadow-lg"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[4000] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-text-inverse focus:font-semibold focus:shadow-lg"
         >
             Skip to main content
         </a>
@@ -138,34 +138,73 @@ const cspPolicy = [
             declare global {
                 interface Window {
                     __bioaiSearchKeydown?: boolean;
+                    __bioaiLastFocus?: HTMLElement | null;
                 }
             }
 
+            const getFocusable = (container: HTMLElement) =>
+                Array.from(
+                    container.querySelectorAll<HTMLElement>(
+                        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                    )
+                ).filter((el) => el.offsetParent !== null);
+
             const openSearchModal = () => {
                 const modal = document.getElementById('search-modal');
-                modal?.classList.remove('hidden');
+                if (!modal) return;
+                window.__bioaiLastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+                modal.classList.remove('hidden');
                 setTimeout(() => {
-                    modal?.querySelector('input')?.focus();
+                    modal.querySelector<HTMLInputElement>('input')?.focus();
                 }, 50);
             };
 
             const closeSearchModal = () => {
                 const modal = document.getElementById('search-modal');
-                modal?.classList.add('hidden');
+                if (!modal || modal.classList.contains('hidden')) return;
+                modal.classList.add('hidden');
+                const target = window.__bioaiLastFocus;
+                window.__bioaiLastFocus = null;
+                if (target && document.contains(target)) {
+                    target.focus();
+                } else {
+                    document.getElementById('search-trigger')?.focus();
+                }
             };
 
-            // Bind document-level keyboard shortcuts once to prevent listener leaks across view transitions
+            // Bind document-level keyboard shortcuts & focus trap once to prevent listener leaks across view transitions
             if (!window.__bioaiSearchKeydown) {
                 window.__bioaiSearchKeydown = true;
                 document.addEventListener('keydown', (e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                         e.preventDefault();
                         openSearchModal();
+                        return;
                     }
+                    const modal = document.getElementById('search-modal');
+                    if (!modal || modal.classList.contains('hidden')) return;
+
                     if (e.key === 'Escape') {
-                        const modal = document.getElementById('search-modal');
-                        if (modal && !modal.classList.contains('hidden')) {
-                            closeSearchModal();
+                        e.preventDefault();
+                        closeSearchModal();
+                        return;
+                    }
+
+                    if (e.key === 'Tab') {
+                        const focusable = getFocusable(modal);
+                        if (focusable.length === 0) return;
+                        const first = focusable[0];
+                        const last = focusable[focusable.length - 1];
+                        if (e.shiftKey) {
+                            if (document.activeElement === first || !modal.contains(document.activeElement)) {
+                                e.preventDefault();
+                                last.focus();
+                            }
+                        } else {
+                            if (document.activeElement === last || !modal.contains(document.activeElement)) {
+                                e.preventDefault();
+                                first.focus();
+                            }
                         }
                     }
                 });
@@ -175,7 +214,6 @@ const cspPolicy = [
                 const modal = document.getElementById('search-modal');
                 const content = document.getElementById('search-modal-content');
                 const closeBtn = document.getElementById('close-search');
-                const searchTrigger = document.getElementById('search-trigger');
                 const baseUrl = modal?.dataset.baseUrl || '';
 
                 // Reset and initialize Pagefind UI cleanly
@@ -190,7 +228,11 @@ const cspPolicy = [
                     });
                 }
 
-                searchTrigger?.addEventListener('click', openSearchModal);
+                // Wire any button/trigger marked to open search (header trigger, 404 button, etc.)
+                document.querySelectorAll('[id="search-trigger"], [data-open-search]').forEach((btn) => {
+                    btn.addEventListener('click', openSearchModal);
+                });
+
                 closeBtn?.addEventListener('click', closeSearchModal);
                 modal?.addEventListener('click', (e) => {
                     if (e.target === modal) {
